@@ -1,0 +1,402 @@
+# Arcaea intro
+
+## Recollection Rate (RR)
+
+RR is the "HP bar" shown on the left side of the screen (the **Recollection Gauge**). It is **independent of score** - missing a note never lowers your score, only your RR.
+
+**Recollection Factor (RF)** - the RR gained from one PURE note, based on total note count `N` and chart level:
+
+| Total notes `N` | RF |
+| --- | --- |
+| `N < 400` | `0.2 + 80/N` |
+| `400 <= N < 600` | `0.2 + 32/N` |
+| `N >= 600`, Lv \<= 10+ | `0.08 + 96/N` |
+| `N >= 600`, Lv \>= 11 | `(0.08 + 96/N) * 0.8` |
+
+**Per-note RR change (default gauge):**
+- PURE -\> `+RF`
+- FAR -\> `+0.5 x RF`
+- LOST -\> `-2`
+
+**Gauge types:**
+
+| Gauge | Start | LOST penalty | Clear condition | Icon |
+| --- | --- | --- | --- | --- |
+| Normal (Default) | 0 | -2 | Final RR \>= 70 | purple `C` |
+| Easy | 0 | -1.2 | Final RR \>= 70 | green `C` |
+| Hard | 100 | -9 / -5 (see below) | RR never hits 0 | red `C` |
+
+- Hard gauge LOST penalty: `-9` while RR \>= 40; `-(9 - (RR-30)/2)` while 30 \<= RR \< 40; `-5` while RR \< 30.
+- If the final RR \< 70 (Normal / Easy) or RR hits 0 (Hard), the result is **Track Lost (TL)**.
+
+## Judgement Windows
+
+Scoring depends **only on timing accuracy** - not combo or position. Hold and Arc notes can only be judged shiny PURE or LOST.
+
+| Judgement | Timing window | Score | Combo |
+|---|---|---|---|
+| PURE (shiny) | \<= 25 ms | 100% + 1 bonus point | +1 |
+| PURE (early / late) | \<= 50 ms | 100% | +1 |
+| FAR | \<= 100 ms | 50% | +1 |
+| LOST | \> 100 ms | 0% | break |
+
+A note hit between **100-120 ms** disappears as if hit, but still counts as LOST and breaks combo.
+
+## Score Formula
+
+Per-note base value: `Points per Note = 10,000,000 / N`
+
+| Judgement | Points |
+|---|---|
+| PURE (shiny) | `10,000,000 / N + 1` |
+| PURE | `10,000,000 / N` |
+| FAR | `5,000,000 / N` |
+| LOST | `0` |
+
+Final score (rounded down):
+
+## Grade
+
+| Grade | Score Threshold |
+| --- | --- |
+| EX+ | \>= 9,900,000 |
+| EX | 9,800,000 ~ 9,899,999 |
+| AA | 9,500,000 ~ 9,799,999 |
+| A | 9,200,000 ~ 9,499,999 |
+| B | 8,900,000 ~ 9,199,999 |
+| C | 8,600,000 ~ 8,899,999 |
+| D | \<= 8,599,999 |
+
+## Clear Type
+
+| Abbreviation | Full name | Condition |
+| --- | --- | --- |
+| TL | Track Lost | Recall Rate (RR) completion < 70, failure (letter L) |
+| TC | Track Complete | Clear with LOST but RR \>= 70 (Red/Purple/Green C, corresponding to Hard/Normal/Easy health bars) |
+| FR | Full Recall | All PURE/FAR, no LOST, but at least 1 FAR (the letter F) |
+| PM | Pure Memory | All PURE, zero FAR zero LOST (letter P) |
+| TV | Theoretical value | All SHINY PURE, zero FAR zero LOST zero PURE (Statement of the community, the letter is also P, and in the game, it is also PM) |
+
+# SorgPack (AWGZ)
+
+SorgPack is a collection of custom song packs for Arcaea, containing 5 song packs.
+
+The name in **bold** is the devil(A challenging song from a Song Pack), and the name in *italic* is the goalkeeper(A challenging song before devil).
+
+All "get grade" in article refer to achieving that grade or above.
+
+## SorgPack I - Meeting Street
+
+- Unlock conditions:
+    1. Join in the group chat
+    2. Pay for \$7.49
+
+---
+
+| Index | Song name | PST(0) | PRS(1) | FTR(2) | BYD(3) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | NYA | 1.5 | 4.5 | 7.1 | - |
+| 2 | SKULL | 1.8 | 4.7 | 7.6 | - |
+| 3 | CRYING | 2.1 | 4.6 | 7.4 | - |
+| 4 | Yh | 3.8 | 5.8 | 8.1 | - |
+| 5 | *GR* | 3.8 | 5.9 | 8.3 | - |
+| 6 | **Cramp** | 5.1 | 7.1 | 8.7 | 10.1 |
+| 7 | LAB | 1.9 | 5.0 | 7.1 | 9.4 |
+
+---
+
+Unlock conditions:
+| Index | Level | Need |
+| --- | --- | --- |
+| 7 | BYD | Get `AA` at **Happy Ending - 12 - PST** |
+| 6 | BYD | Get `EX` at **Meeting Street - 6 - FTR** |
+| 1 | PST & PRS | Auto Unlock |
+
+Apart from specific explanations:
+- Index: `x`
+- Level: `y` 
+- Unlock way 1: Get `AA` at **Meeting Street - `x-1` - `y`**
+- Unlock way 2: Get `EX` at **Meeting Street - `x` - `y-1`**
+
+## SorgPack II - Ark Experience
+
+- Unlock conditions:
+    1. Join in the group chat
+    2. Pay for \$6.99
+    3. Get `AA` at Any Level of **Meeting Street - 7**
+
+---
+
+| Index | Song name | PST(0) | PRS(1) | FTR(2) | BYD(3) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Color Day | 2.5 | 4.7 | 7.7 | - |
+| 2 | Microwave | 2.9 | 5.1 | 8.2 | - |
+| 3 | Rebirth | 1.9 | 4.8 | 8.1 | - |
+| 4 | Nobody is man | 4.0 | 5.4 | 8.6 | - |
+| 5 | *Ark Six Shadow* | 3.8 | 5.6 | 8.8 | - |
+| 6 | **Ark Sister** | 4.7 | 6.0 | 9.7 | 11.1 |
+
+---
+
+Unlock conditions:
+| Index | Level | Need |
+| --- | --- | --- |
+| 6 | BYD | Get `EX` at **Ark Experience - 6 - FTR** |
+| 1 | PST & PRS | Auto Unlock |
+
+Apart from specific explanations:
+- Index: `x`
+- Level: `y` 
+- Unlock way 1: Get `AA` at **Ark Experience - `x-1` - `y`**
+- Unlock way 2: Get `EX` at **Ark Experience - `x` - `y-1`**
+
+## SorgPack III - Time Link
+
+- Unlock conditions:
+    1. Join in the group chat
+    2. Pay for \$7.79
+    3. Get `AA` at Any level of **Ark Experience - 6**
+
+---
+
+| Index | Song name | PST(0) | PRS(1) | FTR(2) | BYD(3) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Paradox of time | 1.8 | 3.8 | 5.7 | - |
+| 2 | Chronologika | 2.0 | 4.9 | 7.0 | - |
+| 3 | Click time rays | 4.1 | 5.2 | 7.6 | - |
+| 4 | Chronomia | 3.2 | 5.8 | 8.1 | - |
+| 5 | *La campanella (Remix)* | 4.0 | 6.2 | 9.0 | - |
+| 6 | *Time stop* | 4.2 | 6.7 | 9.5 | - |
+| 7 | ICE LAND | 1.2 | 3.7 | 5.4 | - |
+| 8 | **Time Back'll** | 5.0 | 7.1 | 10.1 | 11.7 |
+
+---
+
+Unlock conditions:
+| Index | Level | Need |
+| --- | --- | --- |
+| 8 | BYD | Get `EX` at **Time Link - 6 - FTR** |
+| 1 | PST & PRS | Auto Unlock |
+
+Devil special condition:
+- Index: `8`
+- Level: `y` (y can be any number in 0~2)
+- Unlock conditions:
+    + Get `AA` at **Time Link - 5 - `y`**
+    + Get `EX` at **Time Link - 1 - `y`**
+    + Get `AA` at **Time Link - 6 - `y`**
+    + Get **Pure Memory** at **Time Link - 7 - `y`**
+
+Apart from specific explanations:
+- Index: `x`
+- Level: `y` 
+- Unlock way 1: Get `AA` at **Time Link - `x-1` - `y`**
+- Unlock way 2: Get `EX` at **Time Link - `x` - `y-1`**
+
+## SorgPack IV - Under Universe
+
+- Unlock conditions:
+    1. Join in the group chat
+    2. Pay for \$8.99
+    3. Get `AA` at Any level of **Time Link - 8**
+
+---
+
+| Index | Song name | PST(0) | PRS(1) | FTR(2) | BYD(3) | Unlock condition for level `y`[1] |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Waving (Common) | 1.7 | 5.1 | 7.1 | - | Get `AA` at **Ark Experience - 2 - `y`** |
+| 2 | Chariot (Common) | 5.1 | 6.8 | 8.2 | - | Get `AA` at **Under Universe - 1 - `y`** |
+| 3 | *Retribution* (Outside) | 5.4 | 7.3 | 9.3 | - | Get `AA` at **Under Universe - 2 - `y`** |
+| 4 | **321 Destroy** (Outside Devil) | 6.0 | 8.1 | 9.6 | 10.9 | Get `C` at **Under Universe - 2 - `y`** |
+| 5 | Lumi (Inside) | 3.9 | 6.2 | 8.0 | - | Get `TL` at **Under Universe - 4 - `y`** |
+| 6 | *Retribution* (Inside) | 5.6 | 7.5 | 9.5 | - | Get `EX` at **Under Universe - 5 - `y`** |
+| 7 | **Distorted Destiny** (Inside Devil) | 6.2 | 8.0 | 10.2 | 11.6 | Get `TC` at **Under Universe - 6 - `y`** |
+
+Foot-comment:
+1. This unlock rule only applies to non-BYD level. For details on BYD level, please refer to the following table.
+
+---
+
+Unlock conditions:
+| Index | Level | Need |
+| --- | --- | --- |
+| 4 | BYD | Get `EX` at **Under Universe - 4 - FTR** |
+| 7 | BYD | Get `EX` at **Under Universe - 7 - FTR** |
+
+Apart from specific explanations:
+- Index: `x`
+- Level: `y` 
+- Unlock way 1: Get `AA` at **Under Universe - `x-1` - `y`**
+- Unlock way 2: Get `EX` at **Under Universe - `x` - `y-1`**
+- Unlock way 3: See table
+
+## SorgPack V - Happy Ending
+
+- Unlock conditions:
+    1. Join in the group chat
+    2. Pay for \$12.99
+    3. Get `A` at Any Level of **Under Universe - 7**
+
+---
+
+As long as one of the unlock conditions is met, the difficulty can be unlocked.
+
+1. *About the Universe*
+    + PST 2.7
+        * Unlock: Auto
+    + PRS 6.1
+        * Unlock: Auto
+    + FTR 7.9
+        * Unlock: Auto
+2. *Implexrough*
+    + PST 3.0
+        * Unlock:
+            - Get `AA` in **V-1-PST**
+            - Unlock **V-2-PRS**
+    + PRS 7.3
+        * Unlock:
+            - Get `AA` in **V-1-PRS**
+            - Get `EX` in **V-2-PST**
+            - Unlock **V-2-FTR**
+    + FTR 8.3
+        * Unlock:
+            - Get `AA` in **V-1-FTR**
+            - Get `EX` in **V-2-PRS**
+3. *Evanescent*
+    + PST 3.4
+        * Unlock:
+            - Get `AA` in **V-2-PST**
+            - Unlock **V-3-PRS**
+    + PRS 7.6
+        * Unlock:
+            - Get `AA` in **V-2-PRS**
+            - Get `EX` in **V-3-PST**
+            - Unlock **V-3-FTR**
+    + FTR 8.5
+        * Unlock:
+            - Get `EX` in **V-3-PRS**
+            - Get `AA` in **V-2-FTR**
+4. **Enter into the chaos**
+    + PST 6.2
+        * Unlock:
+            - Get `EX` in **V-3-PST**
+            - Unlock **V-4-PRS**
+    + PRS 8.2
+        * Unlock:
+            - Get `EX` in **V-4-PRS**
+            - Get `EX` in **V-3-PST**
+            - Unlock **V-4-FTR**
+    + FTR 10.4
+        * Unlock:
+            - Get `EX` in **V-4-PRS**
+            - Get `EX` in **V-3-FTR**
+    + BYD 11.7
+        * Unlock:
+            - Get `EX` in **V-4-FTR**
+5. **Exoplanetary Mirage**
+    + PST 6.3
+        * Unlock:
+            - Get `AA` in **V-4-PST**
+            - Unlock **V-5-PRS**
+    + PRS 8.4
+        * Unlock:
+            - Get `AA` in **V-5-PRS**
+            - Get `EX` in **V-4-PST**
+            - Unlock **V-5-FTR**
+    + FTR 10.4
+        * Unlock:
+            - Get `EX` in **V-5-PRS**
+            - Get `AA` in **V-4-FTR**
+    + BYD 11.9
+        * Unlock:
+            - Get `EX` in **V-5-FTR**
+6. THTW
+    + New gameplay: Red squares will appear on the screen, blocking your view but not affecting your ability to click.
+    + The **difficulty levels** involving red squares will be marked in italic.
+    + The difficulty is divided into two levels: `Level removed red square` / `Level with red square`.
+    + PST 4.5
+        * Unlock:
+            - Get `AA` in **V-5-PST**
+            - Unlock **V-6-PRS**
+    + PRS 7.5
+        * Unlock:
+            - Get `AA` in **V-6-PRS**
+            - Get `EX` in **V-5-PST**
+            - Unlock **V-6-FTR**
+    + *FTR 8.0 / 8.6*
+        * Unlock:
+            - Get `EX` in **V-6-PRS**
+            - Get `AA` in **V-5-FTR**
+    + *EXTRA 8.6 / 9.0*
+        * Unlock:
+            - Get `EX+` in **V-6-FTR**
+7. *Ame*
+    + PST 4.8
+        * Unlock:
+            - Get `AA` in **V-6-PST**
+            - Unlock **V-7-PRS**
+    + *PRS 7.6 / 7.9*
+        * Unlock:
+            - Get `AA` in **V-7-PRS**
+            - Get `EX` in **V-6-PST**
+            - Unlock **V-7-FTR**
+    + *FTR 8.4 / 8.8*
+        * Unlock:
+            - Get `EX` in **V-7-PRS**
+            - Get `AA` in **V-6-FTR**
+    + *EXTRA 9.0 / 9.3*
+        * Unlock:
+            - Get `EX+` in **V-7-FTR**
+    + *Beyond 10.7 / 10.8*
+        * Unlock:
+            - Get `FR` in **V-7-EXTRA**
+8. **Petrichor**
+    + *PST 6.7 / 7.1*
+        * Unlock:
+            - Get `AA` in **V-7-PST**
+            - Unlock **V-8-PRS**
+    + *PRS 8.4 / 8.5*
+        * Unlock:
+            - Get `AA` in **V-8-PRS**
+            - Get `EX` in **V-7-PST**
+            - Unlock **V-8-FTR**
+    + *FTR 9.3 / 10.3*
+        * Unlock:
+            - Get `EX` in **V-8-PRS**
+            - Get `AA` in **V-7-FTR**
+    + *EXTRA 10.0 / 10.6*
+        * Unlock:
+            - Get `FR` in **V-8-FTR**
+    + *Beyond 11.1 / 11.6*
+        * Unlock:
+            - Get `FR` in **V-8-EXTRA**
+9. **&#x679C;&#x3066;-&#x306F;&#x3066;**
+    + *PST 7.4 / 7.8*
+        * Unlock:
+            - Get `AA` in **V-8-PST**
+            - Unlock **V-9-PRS**
+    + *PRS 8.9 / 9.2*
+        * Unlock:
+            - Get `AA` in **V-9-PRS**
+            - Get `EX` in **V-8-PST**
+            - Unlock **V-9-FTR**
+    + *FTR 9.4 / 10.9*
+        * Unlock:
+            - Get `EX` in **V-9-PRS**
+            - Get `AA` in **V-8-FTR**
+    + *EXTRA 10.6 / 11.2*
+        * Unlock:
+            - Get `FR` with `FAR <= 30` in **V-9-FTR**
+    + *Beyond 11.5 / 12.0*
+        * Unlock:
+            - Get `FR` with `FAR <= 10` in **V-9-FTR**
+10. **Desultory Signal**
+    + Get `TC` at any level of **V-9**, then choose a difficulty level to unlock.
+    + *PST 7.1 / 8.4*
+    + *PRS 10.0 / 10.2*
+    + FTR 11.2
+    + *EXTRA 11.2 / 11.6*
+    + Beyond 12.5
+
+
+
